@@ -1,0 +1,16 @@
+# Simulation and EDA outputs
+build/
+*.vvp
+*.vcd
+*.fst
+*.log
+*.jou
+*.wdb
+*.dcp
+*.rpt
+.Xil/
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
