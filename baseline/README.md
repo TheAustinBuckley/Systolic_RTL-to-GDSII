@@ -71,3 +71,20 @@ These counts refer to database entries. One entry in a repeated cell can appear 
 Start with the power grid. All 9,477 markers in the first two rows match via positions in the final DEF special nets. At each of 3,159 stripe sites, the V2 marker is centered on the VIA23 array and two V4 markers sit 29 nm to either side of the VIA45 center. For example, inspect (6.918, 33.750) µm. The deck checks whether a via matches the width of the metal above it. Review the PDN via arrays and metal widths before adjusting signal routing.
 
 As a separate diagnostic, placing one copy of each of the 92 referenced cell types 5 µm apart reproduced GATE.ACTIVE.S.4 in AO211x2 and LIG.S.4-5 in DFFHQx4. The block contains 92 and 323 instances respectively. These two checks can trigger within isolated library cells. The spacing markers still require individual review. The router and KLayout check different geometry and rules. No LVS deck was available in this platform.
+
+## What to investigate before optimizing ASAP7
+
+OpenROAD's detailed router evaluates routing against its technology and cell abstracts. KLayout checks polygons in the merged GDSII, including the power grid and geometry inside library cells. The two checks cover different rules and shapes. A zero router count can coexist with the findings above.
+
+| Investigation | Entries | Evidence and next step |
+| --- | ---: | --- |
+| Power distribution | 9,477 | The V2 and V4 coordinates align with the M2-to-M5 stacks. Inspect the via cuts and stripe widths in the platform PDN strategy. Recheck connectivity and IR drop after any change. |
+| Library geometry | 415 | Two rules reproduced in isolated cells. Check the cell version against the deck before considering any waiver. |
+| Metal and via spacing | 1,004 | Inspect representative M1, V1 and M4 locations. Compare one placement or routing change per experiment. |
+| V5.M6.AUX.2 | 9 | Inspect the three via cell definitions and account for repeated instances. |
+
+The first two groups account for 90.7% of entries. These observations identify where to investigate. They do not establish that the PDK itself is defective or that the markers are harmless.
+
+Of the 1,004 spacing entries, only ten are within 0.2 µm of the die boundary. All ten are M4.S.5 and two sit near the right-edge c22 outputs. The 227 signal pins have a minimum center spacing of 96 nm. A trial with `PLACE_PINS_ARGS="-min_distance 4 -min_distance_in_tracks"` would request 192 nm and primarily test boundary access. A separate cell-padding trial could probe internal pin access. Neither experiment changes the baseline here.
+
+The bundled platform lacks a KLayout LVS deck. The functional simulations check the netlists before GDS extraction and cannot establish layout connectivity.
