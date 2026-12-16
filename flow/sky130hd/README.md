@@ -47,3 +47,16 @@ flow/sky130hd/simulate.sh
 Pass `rtl`, `1_2_yosys` or `6_final` as an argument for one milestone. The script checks the printed bench summaries. Inspect individual logs in build/sky130hd-sim. The benches run without delay annotation. Use extracted static timing to evaluate the 50 ns clock.
 
 The installed EQY cell model has a bare label after the bleeder cell's closing preprocessor directive at line 49162. Icarus rejected the unmodified file. The script comments that label in an ignored copy and sets UNIT_DELAY to empty. It leaves the installed model, design and ORFS outputs untouched.
+
+## Reproduce the LVS investigation
+
+The stock `run_sky130hd lvs` step above creates 6_final.cdl before it fails while parsing the combined library. Keep the original failure log. From the project root, run the following additional check after that step.
+
+```bash
+# Use a temporary deck and reference in build/sky-lvs.
+ORFS="$ORFS" flow/sky130hd/check_lvs.sh
+```
+
+The [helper](check_lvs.sh) verifies the original deck checksum. The [reference builder](lvs_reference.py) copies Matrix and all recursively referenced subcircuits from the ORFS CDL inputs, including the tap and diode definitions. It assumes the ORFS syntax for this version. The script writes a separate deck, extracted circuit and comparison log under build/sky-lvs. KLayout writes tapcheck.lvsdb beside 6_final.gds. The helper requires KLayout's explicit match message.
+
+Compare the deck with the original using `diff -u "$ORFS/platforms/sky130hd/lvs/sky130hd.lylvs" build/sky-lvs/tapcheck.lylvs`. See the [results and limitations](../../baseline/sky130hd/README.md#physical-verification) before interpreting the match.
