@@ -1,0 +1,36 @@
+# Running the ASAP7 baseline
+
+This block uses the [ORFS tutorial](https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html) with the Matrix top and the bundled ASAP7 platform. Run these commands in Ubuntu from the repository root. The example assumes the two checkouts are siblings and the tools are on PATH.
+
+```bash
+# Keep generated files in this checkout's ignored build directory.
+ORFS="$HOME/projects/silicon/OpenROAD-flow-scripts/flow"
+PROJECT="$PWD"
+export YOSYS_EXE="$(command -v yosys)"
+export OPENROAD_EXE="$(command -v openroad)"
+export OPENSTA_EXE="$(command -v sta)"
+run_matrix() {
+    make -C "$ORFS" DESIGN_CONFIG="$PROJECT/flow/config.mk" \
+        WORK_HOME="$PROJECT/build" NUM_CORES=4 "$@"
+}
+
+# Run synthesis through GDS merge, then check the merged geometry.
+run_matrix all
+run_matrix drc
+```
+
+For a walkthrough, substitute individual targets in order for `all`. Use `run_matrix gui_final` after finishing to inspect the layout in an environment with a display.
+
+| Target | What to inspect |
+| --- | --- |
+| synth | Check the mapped cell types, area and warnings in the synthesis reports. |
+| floorplan | Check the square core, rows and power grid in 2_floorplan.odb. |
+| place | Look for dense regions near the arithmetic and boundary pins. |
+| cts | Compare setup and hold slack after clock buffers are inserted. |
+| route | Review congestion, antenna checks and detailed routing errors. |
+| finish | Read 6_report.log for extracted timing and inspect 6_final.gds in KLayout. |
+| drc | Check the KLayout report for geometry violations independently of router errors. |
+
+Look under `build/{logs,reports,results}/asap7/Matrix/base/`. For later experiments, give each run a new name, e.g. `run_matrix FLOW_VARIANT=util40 CORE_UTILIZATION=40 all`. Use the same variant and settings for its DRC run.
+
+The clock and interface budgets in [constraint.sdc](constraint.sdc) are assumptions for a standalone block. Each PE registers its result every cycle, so the seven-cycle operation still needs single-cycle arithmetic timing. The slow library corner (WC, 0.63 V, 100 °C) stresses setup. Hold at this corner alone cannot establish fast-corner hold closure. The bundled ASAP7 platform provides no LVS deck. This exercise covers a predictive technology and does not establish fabrication readiness.
