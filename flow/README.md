@@ -72,3 +72,18 @@ klayout -zz -rd in_gds="$PROJECT/build/results/asap7/Matrix/base/6_final.gds" \
 ```
 
 Open the GDS and load `build/flat.lyrdb` in the KLayout Marker Browser. A successful process exit only means the checks ran. Inspect the items in the database to judge the result.
+
+## Optional timing cross-check
+
+After `all`, run from the project root with the ORFS variable defined above. This reads the final database, constraints and extracted parasitics without changing them. The library filenames match the ORFS revision in the [baseline](../baseline/README.md).
+
+```bash
+# Reproduce the slow corner first, then check fast cells on the same wires.
+for corner in SS FF; do
+    ORFS="$ORFS" PVT="$corner" openroad -threads 2 -exit flow/check_timing.tcl \
+        > "build/$corner.log" 2>&1 || break
+    tail -n 4 "build/$corner.log"
+done
+```
+
+Inspect the full logs for the paths and warnings. The SIMPLE library emits STA-1212 warnings about timing groups from output ports. The slow-corner results match the ORFS final report.

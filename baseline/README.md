@@ -41,3 +41,7 @@ Power uses the flow's default switching assumptions. No workload activity file w
 ## Routing and checks
 
 Global routing reported zero overflow. Detailed routing went from 3,128 violations to 307, 157, 1 and finally 0. The antenna check reported zero pin and net violations. The platform did not identify an antenna diode for repair. The 56 single-pin warnings trace to unused adder outputs in the synthesis netlist (40 SN and 16 CON). KLayout warned about the DEF and reader database units (1 nm and 0.25 nm). All LEF cells matched GDS cells and no orphan cells were reported.
+
+## Fast-corner hold check
+
+A [separate timing check](../flow/README.md#optional-timing-cross-check) reused the routed block and the same extracted wire parasitics. It reproduced the slow-corner slack above. With fast RVT cells (0.77 V, 0 °C), setup slack was +6,862.19 ps and hold slack was +34.83 ps. Both total negative slacks were zero. The tightest hold path forwards bit 7 from `bx00.bout` to `bx10.bout`. Check this short PE-to-PE path when changing placement or clock buffering. Increasing the clock period alone cannot fix a same-edge hold failure. This comparison varies the cell libraries only and does not sweep RC corners.
