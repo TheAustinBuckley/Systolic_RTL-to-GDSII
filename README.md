@@ -2,6 +2,8 @@
 
 A 3×3 systolic matrix multiplier written in Verilog for ECE460M Lab 6. Nine processing elements (PEs) stream operands across the array and accumulate 8-bit custom floating-point products. The [ASAP7 baseline](baseline/README.md) follows this design from RTL through physical implementation. The [flow guide](flow/README.md) includes the commands to reproduce it and inspect individual stages.
 
+**Baseline status** — The routed netlist passed both functional benches and met timing at 100 MHz with slow and fast cells. OpenROAD finished with zero routing violations. The independent [KLayout DRC](baseline/README.md#independent-klayout-drc) has 10,905 unresolved marker entries. LVS was unavailable.
+
 ![Routed Matrix block on ASAP7](baseline/final_routing.webp)
 
 ## Design

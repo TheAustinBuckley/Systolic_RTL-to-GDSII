@@ -45,3 +45,29 @@ Global routing reported zero overflow. Detailed routing went from 3,128 violatio
 ## Fast-corner hold check
 
 A [separate timing check](../flow/README.md#optional-timing-cross-check) reused the routed block and the same extracted wire parasitics. It reproduced the slow-corner slack above. With fast RVT cells (0.77 V, 0 °C), setup slack was +6,862.19 ps and hold slack was +34.83 ps. Both total negative slacks were zero. The tightest hold path forwards bit 7 from `bx00.bout` to `bx10.bout`. Check this short PE-to-PE path when changing placement or clock buffering. Increasing the clock period alone cannot fix a same-edge hold failure. This comparison varies the cell libraries only and does not sweep RC corners.
+
+## Independent KLayout DRC
+
+**Open issues remain.** The [lower-memory run](../flow/README.md#klayout-on-memory-limited-wsl) completed in about 41 minutes. Load the [marker database](flat.lyrdb) alongside [6_final.gds](6_final.gds) in KLayout. This public copy uses a relative script path in the generator metadata. All markers are preserved and none are waived. The original output remains in the local build directory.
+
+| Rule | Database entries |
+| --- | ---: |
+| V4.M5.AUX.2 | 6,318 |
+| V2.M3.AUX.2 | 3,159 |
+| M1.S.2 (blank category in the deck) | 394 |
+| V1.S.4 | 383 |
+| LIG.S.4-5 | 323 |
+| M1.S.6 | 115 |
+| M4.S.5 | 98 |
+| GATE.ACTIVE.S.4 | 92 |
+| V5.M6.AUX.2 | 9 |
+| M4.S.3 | 8 |
+| M4.S.4 | 4 |
+| M1.S.4-5 | 2 |
+| **Total** | **10,905** |
+
+These counts refer to database entries. One entry in a repeated cell can appear at multiple locations. For example, the V5.M6.AUX.2 check logged 825 flat shapes across nine entries.
+
+Start with the power grid. All 9,477 markers in the first two rows match via positions in the final DEF special nets. At each of 3,159 stripe sites, the V2 marker is centered on the VIA23 array and two V4 markers sit 29 nm to either side of the VIA45 center. For example, inspect (6.918, 33.750) µm. The deck checks whether a via matches the width of the metal above it. Review the PDN via arrays and metal widths before adjusting signal routing.
+
+As a separate diagnostic, placing one copy of each of the 92 referenced cell types 5 µm apart reproduced GATE.ACTIVE.S.4 in AO211x2 and LIG.S.4-5 in DFFHQx4. The block contains 92 and 323 instances respectively. These two checks can trigger within isolated library cells. The spacing markers still require individual review. The router and KLayout check different geometry and rules. No LVS deck was available in this platform.
