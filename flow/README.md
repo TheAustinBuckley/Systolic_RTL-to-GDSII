@@ -56,3 +56,19 @@ Read both summaries for mismatches. The sample bench should pass all matrices an
 The installed OpenROAD build returns the default timing scene as a plain string. The original run stopped while drawing a clock tree after extraction. The [final report hook](scene_name.tcl) handles that string for the ORFS image script. The run resumed at `do-6_report`, then completed `finish`. The hook is now enabled in config.mk for fresh runs. The GUI reported empty congestion and IR drop heat maps, so use the numerical reports for those checks.
 
 To repeat the final functional check, substitute `6_final.v` for `1_2_yosys.v` in the simulation command above. Both benches also passed on this final netlist without delay annotation.
+
+## KLayout on memory-limited WSL
+
+The standard `run_matrix drc` target uses hierarchical processing. On this 7.7 GiB WSL instance the latch-up check reached roughly 4.9 GB of resident memory and was stopped. To reproduce the lower-memory run, use the following commands **instead of** the DRC target after `run_matrix all`. Only the processing mode in a temporary deck copy changes. The original rule definitions and GDS remain intact.
+
+```bash
+# Support the CRLF line endings in the bundled XML deck.
+sed 's/^deep\r*$/flat/' "$ORFS/platforms/asap7/drc/asap7.lydrc" > build/asap7-flat.lydrc
+
+# Check the same merged layout and write a separate marker database.
+klayout -zz -rd in_gds="$PROJECT/build/results/asap7/Matrix/base/6_final.gds" \
+    -rd report_file="$PROJECT/build/flat.lyrdb" -r "$PROJECT/build/asap7-flat.lydrc" \
+    >build/flat.log 2>&1
+```
+
+Open the GDS and load `build/flat.lyrdb` in the KLayout Marker Browser. A successful process exit only means the checks ran. Inspect the items in the database to judge the result.
