@@ -34,3 +34,19 @@ For a walkthrough, substitute individual targets in order for `all`. Use `run_ma
 Look under `build/{logs,reports,results}/asap7/Matrix/base/`. For later experiments, give each run a new name, e.g. `run_matrix FLOW_VARIANT=util40 CORE_UTILIZATION=40 all`. Use the same variant and settings for its DRC run.
 
 The clock and interface budgets in [constraint.sdc](constraint.sdc) are assumptions for a standalone block. Each PE registers its result every cycle, so the seven-cycle operation still needs single-cycle arithmetic timing. The slow library corner (WC, 0.63 V, 100 °C) stresses setup. Hold at this corner alone cannot establish fast-corner hold closure. The bundled ASAP7 platform provides no LVS deck. This exercise covers a predictive technology and does not establish fabrication readiness.
+
+## Checking the mapped logic
+
+After synthesis, use the installed ASAP7 behavioral models with Icarus Verilog. This is a functional simulation without routed delays. The TT models here supply logic functions. Static timing uses the WC Liberty files.
+
+```bash
+# Run from the repository root with ORFS set as above.
+for tb in matrix_tb matrix_tb_custom; do
+    iverilog -g2012 -s "$tb" -o "build/gate_$tb.vvp" \
+        build/results/asap7/Matrix/base/1_2_yosys.v \
+        "$ORFS"/platforms/asap7/verilog/stdcell/asap7*.v \
+        "testbenches/$tb.v" && vvp "build/gate_$tb.vvp"
+done
+```
+
+Read both summaries for mismatches. The sample bench should pass all matrices and the extended bench should pass all 31 tests, including 160 random operations.
