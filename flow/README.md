@@ -50,3 +50,9 @@ done
 ```
 
 Read both summaries for mismatches. The sample bench should pass all matrices and the extended bench should pass all 31 tests, including 160 random operations.
+
+## Compatibility note
+
+The installed OpenROAD build returns the default timing scene as a plain string. The original run stopped while drawing a clock tree after extraction. The [final report hook](scene_name.tcl) handles that string for the ORFS image script. The run resumed at `do-6_report`, then completed `finish`. The hook is now enabled in config.mk for fresh runs. The GUI reported empty congestion and IR drop heat maps, so use the numerical reports for those checks.
+
+To repeat the final functional check, substitute `6_final.v` for `1_2_yosys.v` in the simulation command above. Both benches also passed on this final netlist without delay annotation.

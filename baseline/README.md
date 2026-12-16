@@ -20,3 +20,24 @@ The table tracks the least setup and hold margins in each stage report. The crit
 | Floorplan | 3942.38 | 67.85 |
 | Detailed placement | 3663.92 | 86.38 |
 | Clock tree | 3643.58 | 53.57 |
+| Global routing | 3305.40 | 50.88 |
+| Extracted routing | 3639.90 | 58.85 |
+
+## Reading the final results
+
+The [final timing and power report](6_finish.rpt) uses extracted wire parasitics. Both setup and hold total negative slack were zero. OpenROAD reported zero slew, capacitance and fanout violations. The slowest setup path starts at `cycles[2]` and ends at `bx01.acc[3]`. Trace how the cycle counter selects operands before the PE computes its next accumulator value. The shortest hold margin is from input `a01[3]` to its saved register, so the assumed minimum input delay matters.
+
+| Quantity | Baseline |
+| --- | ---: |
+| Block dimensions | 67.43 × 67.43 µm |
+| Core area | 4,272.84 µm² |
+| Standard-cell area excluding fill | 1,499.26 µm² |
+| Core utilization | 35.09% |
+| Routed wire length | 44,066 µm |
+| Estimated total power at 100 MHz | 167.37 µW |
+
+Power uses the flow's default switching assumptions. No workload activity file was supplied. Keep the same assumptions when comparing runs. See [synthesis statistics](synth_stat.txt), [placement](final_placement.webp), [clock tree](cts_default_core_clk.webp), [worst path](final_worst_path.webp) and [merged GDSII](6_final.gds).
+
+## Routing and checks
+
+Global routing reported zero overflow. Detailed routing went from 3,128 violations to 307, 157, 1 and finally 0. The antenna check reported zero pin and net violations. The platform did not identify an antenna diode for repair. The 56 single-pin warnings trace to unused adder outputs in the synthesis netlist (40 SN and 16 CON). KLayout warned about the DEF and reader database units (1 nm and 0.25 nm). All LEF cells matched GDS cells and no orphan cells were reported.

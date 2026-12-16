@@ -1,6 +1,8 @@
 # 3×3 Systolic Array RTL to GDSII
 
-A 3×3 systolic matrix multiplier written in Verilog for ECE460M Lab 6. Nine processing elements (PEs) stream operands across the array and accumulate 8-bit custom floating-point products. The current repository contains the RTL and simulation testbenches; physical design results will be added as the RTL-to-GDSII flow progresses.
+A 3×3 systolic matrix multiplier written in Verilog for ECE460M Lab 6. Nine processing elements (PEs) stream operands across the array and accumulate 8-bit custom floating-point products. The [ASAP7 baseline](baseline/README.md) follows this design from RTL through physical implementation. The [flow guide](flow/README.md) includes the commands to reproduce it and inspect individual stages.
+
+![Routed Matrix block on ASAP7](baseline/final_routing.webp)
 
 ## Design
 
@@ -16,6 +18,9 @@ The arithmetic follows the lab's finite-only format and does not implement denor
 ```text
 design/        Synthesizable Verilog (all files directly in this folder)
 testbenches/   Sample and extended simulation testbenches
+flow/          OpenROAD Flow Scripts configuration, SDC and instructions
+baseline/      Selected ASAP7 results and analysis
+build/         Local simulation and physical design outputs (Git ignored)
 ```
 
 ## Run simulations
@@ -36,4 +41,4 @@ The sample bench reports matrix result mismatches. The extended bench covers dir
 
 Clone this repository into the WSL2 Linux filesystem (for example, under `~/projects`) before running Linux EDA tools. Work there, commit results, and push them to GitHub. This avoids building inside `/mnt/d`, where filesystem performance and permission behavior can differ from a native Linux checkout.
 
-The original Vivado project and generated simulation/synthesis files are not included. The physical design flow, constraints, technology files, reports, and layout are not yet part of this repository.
+Run the flow from this repository with a separate OpenROAD Flow Scripts checkout. Its ASAP7 platform supplies the cell libraries, routing rules and KLayout deck. Keep each experiment in a separate FLOW_VARIANT so that the baseline remains available for comparison.

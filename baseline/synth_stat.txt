@@ -1,0 +1,85 @@
+
+21. Printing statistics.
+
+=== Matrix ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+    14214        -    14214        - wires
+    14408        -    14408        - wire bits
+      553        -      553        - public wires
+      747        -      747        - public wire bits
+       33        -       33        - ports
+      227        -      227        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+    13622  1.5E+03    13622  1.5E+03 cells
+     1142   99.902     1142   99.902   AND2x2_ASAP7_75t_R
+        1    0.146        1    0.146   AND2x4_ASAP7_75t_R
+      917   80.219      917   80.219   AND3x1_ASAP7_75t_R
+        6    0.612        6    0.612   AND3x2_ASAP7_75t_R
+        1    0.204        1    0.204   AND3x4_ASAP7_75t_R
+      258   26.331      258   26.331   AND4x1_ASAP7_75t_R
+        2    0.233        2    0.233   AND4x2_ASAP7_75t_R
+       91   10.614       91   10.614   AND5x1_ASAP7_75t_R
+        4    1.166        4    1.166   AND5x2_ASAP7_75t_R
+       92   21.462       92   21.462   AO211x2_ASAP7_75t_R
+     1329  116.261     1329  116.261   AO21x1_ASAP7_75t_R
+        8    0.816        8    0.816   AO21x2_ASAP7_75t_R
+      210   30.618      210   30.618   AO221x1_ASAP7_75t_R
+        3    0.481        3    0.481   AO221x2_ASAP7_75t_R
+       20    3.499       20    3.499   AO222x2_ASAP7_75t_R
+      108   14.172      108   14.172   AO22x1_ASAP7_75t_R
+        5    0.729        5    0.729   AO22x2_ASAP7_75t_R
+       94   21.928       94   21.928   AO31x2_ASAP7_75t_R
+      218   25.428      218   25.428   AO32x1_ASAP7_75t_R
+       10    1.458       10    1.458   AO33x2_ASAP7_75t_R
+      150   26.244      150   26.244   AOI211x1_ASAP7_75t_R
+      317   36.975      317   36.975   AOI21x1_ASAP7_75t_R
+       64   13.064       64   13.064   AOI221x1_ASAP7_75t_R
+      104   15.163      104   15.163   AOI22x1_ASAP7_75t_R
+        1    0.262        1    0.262   BUFx12f_ASAP7_75t_R
+      709   51.686      709   51.686   BUFx2_ASAP7_75t_R
+      103     9.01      103     9.01   BUFx3_ASAP7_75t_R
+        1    0.102        1    0.102   BUFx4_ASAP7_75t_R
+       11    1.283       11    1.283   BUFx4f_ASAP7_75t_R
+       13    1.895       13    1.895   BUFx6f_ASAP7_75t_R
+      323  117.734      323  117.734   DFFHQx4_ASAP7_75t_R
+      117   23.882      117   23.882   FAx1_ASAP7_75t_R
+      516    67.71      516    67.71   HAxp5_ASAP7_75t_R
+     1062   46.452     1062   46.452   INVx1_ASAP7_75t_R
+        6     0.35        6     0.35   INVx2_ASAP7_75t_R
+        9    1.181        9    1.181   MAJx2_ASAP7_75t_R
+      912   79.782      912   79.782   NAND2x1_ASAP7_75t_R
+        9    1.312        9    1.312   NAND2x2_ASAP7_75t_R
+      106       17      106       17   NAND3x1_ASAP7_75t_R
+        2    0.583        2    0.583   NAND3x2_ASAP7_75t_R
+      489   42.778      489   42.778   NOR2x1_ASAP7_75t_R
+        3    0.437        3    0.437   NOR2x2_ASAP7_75t_R
+      113   18.123      113   18.123   NOR3x1_ASAP7_75t_R
+      416   48.522      416   48.522   OA211x2_ASAP7_75t_R
+      789   80.525      789   80.525   OA21x2_ASAP7_75t_R
+        9      2.1        9      2.1   OA221x2_ASAP7_75t_R
+       14    2.449       14    2.449   OA222x2_ASAP7_75t_R
+       55    8.019       55    8.019   OA22x2_ASAP7_75t_R
+      105   22.963      105   22.963   OA31x2_ASAP7_75t_R
+       22    3.208       22    3.208   OA33x2_ASAP7_75t_R
+      306   35.692      306   35.692   OAI21x1_ASAP7_75t_R
+       37    5.395       37    5.395   OAI22x1_ASAP7_75t_R
+      343   30.006      343   30.006   OR2x2_ASAP7_75t_R
+      642   56.162      642   56.162   OR3x1_ASAP7_75t_R
+        2    0.204        2    0.204   OR3x2_ASAP7_75t_R
+      317   32.353      317   32.353   OR4x1_ASAP7_75t_R
+       96   11.197       96   11.197   OR5x1_ASAP7_75t_R
+       28    4.899       28    4.899   XNOR2x1_ASAP7_75t_R
+      581   93.181      581   93.181   XNOR2x2_ASAP7_75t_R
+        1    0.175        1    0.175   XOR2x1_ASAP7_75t_R
+      200   32.076      200   32.076   XOR2x2_ASAP7_75t_R
+
+   Chip area for module '\Matrix': 1498.415760
+     of which used for sequential elements: 117.733500 (7.86%)
+
